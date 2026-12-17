@@ -1,0 +1,44 @@
+country,orders,customers,net_sales_gbp,net_sales_share_pct
+United Kingdom,43850,5407,16144736.48,84.91
+EIRE,806,5,609953.78,3.21
+Netherlands,249,23,548330.7,2.88
+Germany,1095,107,411959.16,2.17
+France,746,95,321733.39,1.69
+Australia,117,15,166444.42,0.88
+Switzerland,123,22,99403.06,0.52
+Spain,188,41,91013.44,0.48
+Sweden,129,19,87775.52,0.46
+Denmark,53,12,64459.59,0.34
+Belgium,183,29,63208.89,0.33
+Portugal,124,24,51403.68,0.27
+Channel Islands,79,14,41080.18,0.22
+Japan,56,10,39662.1,0.21
+Norway,53,13,35455.91,0.19
+Italy,92,17,30254.1,0.16
+Finland,68,15,29514.45,0.16
+Cyprus,45,11,24032.56,0.13
+Austria,51,13,23177.6,0.12
+Greece,21,5,18995.49,0.1
+Hong Kong,21,0,13830.5,0.07
+Singapore,14,1,13158.16,0.07
+Israel,11,4,11101.37,0.06
+Poland,38,6,10279.93,0.05
+United Arab Emirates,22,4,9948.65,0.05
+Unspecified,28,7,9678.47,0.05
+USA,25,9,6286.54,0.03
+Malta,16,2,5192.22,0.03
+Iceland,8,1,4921.53,0.03
+Lithuania,6,1,4892.68,0.03
+Canada,8,5,4883.04,0.03
+RSA,5,2,3369.03,0.02
+Thailand,2,1,3070.54,0.02
+Bahrain,12,2,2861.55,0.02
+Lebanon,3,1,1865.91,0.01
+Brazil,2,2,1411.87,0.01
+European Community,5,1,1291.75,0.01
+Bermuda,1,0,1253.14,0.01
+Korea,3,2,949.82,0.0
+Czech Republic,5,1,707.72,0.0
+West Indies,1,1,536.41,0.0
+Saudi Arabia,2,1,131.17,0.0
+Nigeria,3,1,-6.66,-0.0
