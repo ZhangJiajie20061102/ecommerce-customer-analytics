@@ -7,6 +7,8 @@
 -- customers share the same frequency, so NTILE splits ties
 -- arbitrarily -- segment labels are therefore indicative,
 -- not exact. This limitation is stated in the README.
+-- customer_id is used as a deterministic tie-breaker so re-runs
+-- assign the same customer to the same bucket.
 WITH snapshot AS (
     SELECT MAX(invoice_date)::DATE + 1 AS snapshot_date FROM transactions
 ),
@@ -23,9 +25,9 @@ rfm AS (
 ),
 scored AS (
     SELECT *,
-        NTILE(5) OVER (ORDER BY recency_days DESC) AS r_score,
-        NTILE(5) OVER (ORDER BY frequency ASC)     AS f_score,
-        NTILE(5) OVER (ORDER BY monetary_gbp ASC)  AS m_score
+        NTILE(5) OVER (ORDER BY recency_days DESC, customer_id) AS r_score,
+        NTILE(5) OVER (ORDER BY frequency ASC, customer_id)     AS f_score,
+        NTILE(5) OVER (ORDER BY monetary_gbp ASC, customer_id)  AS m_score
     FROM rfm
 )
 SELECT
@@ -40,4 +42,4 @@ SELECT
         ELSE 'Regular'
     END AS segment
 FROM scored
-ORDER BY monetary_gbp DESC;
+ORDER BY monetary_gbp DESC, customer_id;

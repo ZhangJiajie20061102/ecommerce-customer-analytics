@@ -1,0 +1,17 @@
+{
+  "rows_in": 1067371,
+  "dropped_unparseable_date": 0,
+  "dropped_exact_duplicates": 34335,
+  "rows_out": 1033036,
+  "date_min": "2009-12-01 07:45:00",
+  "date_max": "2011-12-09 12:50:00",
+  "cancellation_rows": 19104,
+  "missing_customer_rows": 235151,
+  "missing_customer_share": 0.2276,
+  "valid_sale_rows": 1007913,
+  "gross_sales_gbp": 20476260.45,
+  "refund_amount_gbp": -1462050.61,
+  "customers": 5942,
+  "countries": 43,
+  "net_sales_gbp": 19014209.84
+}

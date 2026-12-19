@@ -2,18 +2,20 @@
 -- (SUM OVER) and historical customer value summary.
 -- "Historical value" is past net spend, NOT a predictive LTV
 -- model; the README says so explicitly.
+-- invoice is the tie-breaker for rows sharing a timestamp, so the
+-- result does not depend on scan order between runs.
 -- @result repeat_intervals
 WITH orders AS (
     SELECT customer_id, invoice, MIN(invoice_date) AS order_date,
-           SUM(line_amount) AS order_amount
+           SUM(CAST(line_amount AS DECIMAL(18, 2))) AS order_amount
     FROM transactions
     WHERE customer_id IS NOT NULL AND is_valid_sale
     GROUP BY customer_id, invoice
 ),
 with_lag AS (
     SELECT *,
-        LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date) AS prev_order_date,
-        SUM(order_amount) OVER (PARTITION BY customer_id ORDER BY order_date
+        LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date, invoice) AS prev_order_date,
+        SUM(order_amount) OVER (PARTITION BY customer_id ORDER BY order_date, invoice
                                 ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_spend_gbp
     FROM orders
 )

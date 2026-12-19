@@ -30,9 +30,17 @@ even when PowerShell's execution policy blocks activation scripts.)
 + `reports/figures/*.png`. Use `--skip-download --skip-clean` to
 re-run only the SQL against the existing processed table.
 
+Committed outputs (so the numbers below can be checked without
+downloading 45 MB of Excel): the 8 result CSVs in
+`reports/results/`, the 3 charts in `reports/figures/`
+(`monthly_net_sales.png`, `cohort_retention.png`,
+`rfm_segments.png`) and `data/processed/cleaning_audit.json`.
+The raw workbook and the cleaned parquet stay untracked.
+
 ## Cleaning rules (audited, nothing dropped silently)
 
-Counts below are from the actual run (`data/processed/cleaning_audit.json`):
+Counts below are from the actual run (`data/processed/cleaning_audit.json`,
+committed in this repo):
 
 | Item | Value |
 |---|---|
@@ -85,8 +93,8 @@ Key decisions:
   that reorders on a cycle. Recent cohorts are right-censored and
   their later months must not be compared with older cohorts.
 - **Champions dominate value:** the RFM Champions segment
-  (1,282 customers) holds £11.40M historical net spend, about
-  70% of attributable net sales; At Risk (760 customers, £1.33M)
+  (1,285 customers) holds £11.40M historical net spend, about
+  70% of attributable net sales; At Risk (827 customers, £1.36M)
   is the largest recoverable pool.
 - **Geography is concentrated:** the United Kingdom is 84.9% of
   net sales; the next countries (EIRE 3.2%, Netherlands 2.9%)
@@ -99,6 +107,9 @@ Key decisions:
 
 - RFM quintiles use `NTILE`, which splits tied frequencies
   arbitrarily; segment boundaries are indicative, not exact.
+  `customer_id` is used only as a deterministic tie-breaker so a
+  re-run reproduces the same file; it does not make the split
+  statistically meaningful.
 - "Customer value" here is **historical** net spend, not a
   predictive LTV model.
 - 22.8% of lines have no customer_id, so customer-level results
